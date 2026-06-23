@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KEYDOT| Modern E-Commerce Store</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="KeyDot home">
+        <span class="brand-mark">KD</span>
+        <span>KeyDot</span>            
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <form class="search-form" role="search" id="searchForm">
+        <span data-icon="search" aria-hidden="true"></span>
+        <input id="searchInput" type="search" placeholder="Search products" autocomplete="off" />
+      </form>
+
+      <div class="header-actions">
+        <button class="icon-button" type="button" id="cartToggle" aria-label="Open cart" title="Cart">
+          <span data-icon="shopping-cart" aria-hidden="true"></span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Account" title="Account">
+          <span data-icon="user" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" id="menuToggle" aria-label="Open menu" title="Menu">
+          <span data-icon="menu" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-label="Featured promotions">
+        <div class="slider" id="heroSlider"></div>
+        <button class="slider-button slider-prev" id="prevSlide" type="button" aria-label="Previous promotion" title="Previous">
+          <span data-icon="chevron-left" aria-hidden="true"></span>
+        </button>
+        <button class="slider-button slider-next" id="nextSlide" type="button" aria-label="Next promotion" title="Next">
+          <span data-icon="chevron-right" aria-hidden="true"></span>
+        </button>
+        <div class="slider-dots" id="sliderDots" aria-label="Promotion slides"></div>
+      </section>
+
+      <section class="section categories-section" id="categories">
+        <div class="section-heading">
+          <span class="eyebrow">Curated departments</span>
+          <h2>Shop by category</h2>
+          <p>Fresh picks across tech, style, home, play, and reading.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section class="section shop-section" id="shop">
+        <div class="section-heading product-heading">
+          <div>
+            <span class="eyebrow">Featured products</span>
+            <h2>Popular this week</h2>
+          </div>
+          <div class="filter-tabs" id="filterTabs" aria-label="Product filters"></div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="detail-section" id="product-detail">
+        <div class="section-heading">
+          <span class="eyebrow">Product detail</span>
+          <h2 id="detailHeading">A closer look</h2>
+        </div>
+        <div class="detail-layout">
+          <div class="gallery">
+            <div class="gallery-main">
+              <img id="detailImage" src="assets/product-headphones.png" alt="AeroBeat Headphones" />
+            </div>
+            <div class="thumbnail-row" id="thumbnailRow"></div>
+          </div>
+
+          <article class="detail-info">
+            <div class="detail-topline">
+              <span class="stock-pill" id="detailStock">In stock</span>
+              <span class="rating" id="detailRating"></span>
+            </div>
+            <h3 id="detailTitle">AeroBeat Headphones</h3>
+            <p id="detailDescription"></p>
+            <div class="detail-price" id="detailPrice">$129.00</div>
+
+            <div class="option-group" id="sizeOptions"></div>
+            <div class="option-group" id="colorOptions"></div>
+
+            <div class="detail-actions">
+              <button class="button primary-button" type="button" id="detailAdd">
+                <span data-icon="shopping-cart" aria-hidden="true"></span>
+                Add to Cart
+              </button>
+              <button class="button secondary-button" type="button" id="detailBuy">Buy Now</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews">
+          <div class="reviews-heading">
+            <h3>Customer reviews</h3>
+            <span>4.8 average rating</span>
+          </div>
+          <div class="review-grid">
+            <article class="review-card">
+              <div class="review-meta">
+                <strong>Maya R.</strong>
+                <span>Verified buyer</span>
+              </div>
+              <p>Fast delivery, premium finish, and exactly the kind of quality I hoped for.</p>
+            </article>
+            <article class="review-card">
+              <div class="review-meta">
+                <strong>Jon D.</strong>
+                <span>Verified buyer</span>
+              </div>
+              <p>The checkout was quick and the product looks even better in person.</p>
+            </article>
+            <article class="review-card">
+              <div class="review-meta">
+                <strong>Nina P.</strong>
+                <span>Verified buyer</span>
+              </div>
+              <p>Clean packaging, reliable tracking, and a lovely everyday upgrade.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-band" id="about">
+        <div>
+          <span class="eyebrow">Why LumaCart</span>
+          <h2>Thoughtful goods, quick checkout, easy returns.</h2>
+        </div>
+        <div class="about-stats">
+          <span><strong>24h</strong> dispatch</span>
+          <span><strong>30d</strong> returns</span>
+          <span><strong>4.8</strong> store rating</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+      <div class="cart-header">
+        <div>
+          <span class="eyebrow">Your cart</span>
+          <h2>Selected products</h2>
+        </div>
+        <button class="icon-button" type="button" id="cartClose" aria-label="Close cart" title="Close">
+          <span data-icon="x" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <button class="button primary-button checkout-button" type="button">Checkout</button>
+      </div>
+    </aside>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="LumaCart home">
+          <span class="brand-mark">LC</span>
+          <span>LumaCart</span>
+        </a>
+        <p>Modern essentials, edited for everyday living.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick links</h3>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#help">Help</a>
+      </div>
+      <div class="footer-social">
+        <h3>Follow</h3>
+        <div class="social-icons">
+          <a href="#instagram" aria-label="Instagram" title="Instagram"><span data-icon="instagram" aria-hidden="true"></span></a>
+          <a href="#facebook" aria-label="Facebook" title="Facebook"><span data-icon="facebook" aria-hidden="true"></span></a>
+          <a href="#twitter" aria-label="Twitter" title="Twitter"><span data-icon="twitter" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <form class="newsletter">
+        <h3>Newsletter</h3>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Email address" aria-label="Email address" />
+          <button class="icon-button" type="submit" aria-label="Subscribe" title="Subscribe">
+            <span data-icon="send" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
